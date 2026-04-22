@@ -1,0 +1,89 @@
+# Task plan: hemodynamic monitoring / fluid responsiveness
+# Relevant for ICU infectious disease patients (dengue, sepsis)
+# Cross-validates PPG DC layer with ECG for fluid responsiveness estimation
+
+name: fluid_response_monitoring
+description: >
+  Assess fluid responsiveness and vasopressor titration guidance from
+  non-invasive optical hemodynamic signals (PPG DC layer) cross-validated
+  with ECG. Designed for ICU infectious disease patients.
+
+inputs:
+  - name: ppg_path
+    type: str
+    required: true
+  - name: ecg_path
+    type: str
+    required: false
+  - name: fs_ppg
+    type: int
+    default: 100
+  - name: fs_ecg
+    type: int
+    default: 500
+  - name: patient_id
+    type: str
+    required: false
+
+steps:
+  - id: load_signals
+    description: Load PPG and ECG signals. ECG is optional but improves accuracy.
+    tool: load_signal_file
+    on_fail: abort
+
+  - id: ppg_dc_extraction
+    description: >
+      Extract PPG DC component (low-frequency baseline trend, 0–0.5 Hz).
+      This reflects venous volume changes and peripheral vascular tone.
+      Use vitalDSP lowpass filter + DC trend extraction.
+    tool: extract_ppg_dc_layer
+
+  - id: ppg_ac_features
+    description: >
+      Extract AC component features: pulse amplitude variation (PAV),
+      perfusion index (PI), respiratory variation in pulse amplitude.
+    tool: extract_ppg_ac_features
+    depends_on: [ppg_dc_extraction]
+
+  - id: ecg_cross_validation
+    description: >
+      If ECG available: detect R-peaks, compute PTT (pulse transit time)
+      from ECG R-peak to PPG systolic peak. PTT inversely correlates with BP.
+      Skip if ECG not provided.
+    tool: compute_ptt
+    depends_on: [ppg_ac_features]
+    condition: "ecg_path is provided"
+
+  - id: respiratory_coupling
+    description: >
+      Detect respiratory rate from PPG modulation (amplitude + frequency).
+      Compute respiratory sinus arrhythmia (RSA) if ECG available.
+    tool: extract_respiratory_features
+    depends_on: [ppg_ac_features]
+
+  - id: fluid_responsiveness_score
+    description: >
+      Estimate fluid responsiveness using pulse pressure variation (PPV)
+      proxy from PPG amplitude variation. Score 0–1 where >0.13 suggests
+      fluid responsiveness in mechanically ventilated patients.
+    tool: estimate_fluid_responsiveness
+    depends_on: [ppg_ac_features, respiratory_coupling]
+
+  - id: generate_report
+    description: Produce structured hemodynamic monitoring report.
+    tool: build_report
+    depends_on: [fluid_responsiveness_score, ecg_cross_validation]
+
+output_schema:
+  patient_id: str | null
+  timestamp: str
+  ppg_dc_trend: list[float]     # downsampled DC trend
+  perfusion_index: float
+  pulse_amplitude_variation: float
+  ptt_ms: float | null
+  respiratory_rate_bpm: float
+  fluid_responsiveness_score: float   # 0–1
+  fluid_responsive: bool              # score > 0.13
+  flags: list[str]
+  confidence: str
+  notes: str

@@ -1,0 +1,34 @@
+# vital-agent global config
+
+llm:
+  provider: ollama           # "ollama" | "openai" | "anthropic"
+  model: qwen3:8b            # any model pulled in Ollama
+  base_url: http://localhost:11434
+  temperature: 0.1           # low = more deterministic tool calling
+  max_tokens: 4096
+
+agent:
+  max_steps: 8               # reduced from 15 — Qwen3 context decays badly after ~8 steps
+  verbose: true              # print each step to stdout
+  # memory_window: not yet implemented — AgentMemory class is Phase 2 work
+  # smolagents CodeAgent runs LLM-generated Python in a restricted interpreter.
+  # If the LLM tries `import numpy` etc., it will error unless allowlisted here.
+  additional_authorized_imports: [numpy, pandas, scipy]
+  # matplotlib removed — plt.show() crashes macOS (NSWindow on background thread)
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  watch_extensions: [.csv, .parquet, .edf, .txt]
+  default_fs: 100            # default sampling frequency Hz (override per signal)
+
+signal:
+  ppg_fs: 100
+  ecg_fs: 500
+  default_window_sec: 30     # analysis window length
+
+thresholds:
+  sqi_min: 0.5               # below this = poor quality, skip or flag
+  hr_min: 40
+  hr_max: 200
+  spo2_min: 88

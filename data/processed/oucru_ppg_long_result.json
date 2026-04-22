@@ -1,0 +1,37 @@
+{
+  "patient_id": "patient123",
+  "timestamp": "2026-04-22T18:07:20.332289",
+  "signal_path": "/Users/rmit/Desktop/oucru-vital-agent/vital-agent/data/sample_oucru/OUCRU_PPG_flat.csv",
+  "fs": 100,
+  "sqi": {
+    "sqi_score": 0.986,
+    "score": 0.986,
+    "quality_label": "good",
+    "quality": "good",
+    "sub_scores": {
+      "kurtosis_sqi": -0.816,
+      "skewness_sqi": 0.013,
+      "entropy_sqi": 10.14
+    },
+    "recommendation": "Signal is suitable for clinical analysis."
+  },
+  "hrv": {
+    "mean_rr_ms": 624.24,
+    "sdnn_ms": 182.67,
+    "rmssd_ms": 277.63,
+    "pnn50_pct": 45.72,
+    "mean_hr_bpm": 101.5,
+    "heart_rate_bpm": 101.5,
+    "lf_power": 1217.0334554258923,
+    "hf_power": 3766.0768675233594,
+    "lf_hf_ratio": 0.3231568282423921,
+    "vlf_power": 870.2999964983081,
+    "n_intervals": 479,
+    "analysis_duration_sec": 299.0
+  },
+  "spo2_pct": null,
+  "heart_rate_bpm": 101.5,
+  "flags": [],
+  "confidence": "high",
+  "notes": ""
+}

@@ -1,0 +1,113 @@
+# Task plan: ECG signal quality analysis
+# Validates signal quality, extracts HRV features, and flags clinical concerns.
+
+name: ecg_analysis
+description: >
+  Analyze an ECG (electrocardiogram) signal from a wearable or clinical device.
+  Validate signal quality using SQI, extract HRV features from detected R-peaks,
+  check clinical thresholds, and produce a structured quality report.
+
+inputs:
+  - name: signal_path
+    type: str
+    description: Path to the ECG signal file (CSV or Parquet). Column should be "ecg".
+    required: true
+  - name: fs
+    type: int
+    description: Sampling frequency in Hz. ECG is typically 500 Hz.
+    required: false
+    default: 500
+  - name: patient_id
+    type: str
+    required: false
+
+steps:
+  - id: load_signal
+    description: >
+      Load the raw ECG signal. Expect column named "ecg" in the CSV.
+      Use fs=500 for standard ECG unless otherwise specified.
+    tool: load_signal_file
+    args:
+      column: ecg
+    on_fail: abort
+
+  - id: check_sqi
+    description: >
+      Compute signal quality index using vital-sqi for ECG.
+      If SQI < threshold, flag as poor quality and mark confidence as "low".
+      Do NOT abort — still attempt analysis.
+    tool: compute_sqi
+    args:
+      signal_type: ecg
+    on_fail: flag_and_continue
+
+  - id: check_sqi_windowed
+    description: >
+      Compute windowed SQI over the full recording to detect time periods
+      of poor quality. Use 30-second windows with 10-second step.
+      This identifies which segments are usable.
+    tool: compute_sqi_windowed
+    args:
+      window_sec: 30
+      step_sec: 10
+      signal_type: ecg
+    depends_on: [load_signal]
+
+  - id: preprocess
+    description: >
+      Preprocess the ECG: bandpass filter 0.5–40 Hz, remove baseline wander,
+      detect R-peaks using vitalDSP peak detection.
+    tool: preprocess_ppg
+    args:
+      fs: 500
+      signal_type: ecg
+    depends_on: [load_signal]
+    # Note: preprocess_ppg applies to ECG with adjusted frequency range.
+    # A dedicated preprocess_ecg tool will be added in Phase 2.
+
+  - id: extract_hrv
+    description: >
+      Extract time-domain HRV: mean RR, SDNN, RMSSD, pNN50.
+      Extract frequency-domain: LF, HF, LF/HF ratio.
+      Requires at least 60 seconds of signal for reliable frequency-domain metrics.
+    tool: extract_hrv_features
+    depends_on: [preprocess]
+
+  - id: check_thresholds
+    description: >
+      Compare heart rate against clinical thresholds (HR < 40 = bradycardia,
+      HR > 200 = tachycardia). Flag SQI if below minimum.
+    tool: check_clinical_thresholds
+    depends_on: [extract_hrv, check_sqi]
+
+  - id: generate_report
+    description: >
+      Compile SQI, HRV, threshold flags, and windowed quality summary
+      into a structured report. Set confidence based on SQI score.
+    tool: build_report
+    depends_on: [check_thresholds, check_sqi_windowed]
+
+output_schema:
+  patient_id: str | null
+  timestamp: str
+  signal_path: str
+  fs: int
+  sqi:
+    score: float
+    quality: str
+  sqi_windows:
+    total_windows: int
+    pct_good: float
+    good_windows: list
+  hrv:
+    mean_rr_ms: float
+    sdnn_ms: float
+    rmssd_ms: float
+    pnn50_pct: float
+    lf_power: float | null
+    hf_power: float | null
+    lf_hf_ratio: float | null
+  heart_rate_bpm: float
+  flags: list[str]
+  confidence: str
+  notes: str

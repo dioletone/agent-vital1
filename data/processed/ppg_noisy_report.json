@@ -1,0 +1,34 @@
+{
+  "patient_id": null,
+  "timestamp": "2026-04-21T20:56:22.299857",
+  "signal_path": "data/raw/ppg_noisy.csv",
+  "fs": 100,
+  "sqi": {
+    "sqi_score": 0.832,
+    "quality_label": "good",
+    "sub_scores": {
+      "kurtosis_sqi": 9.748,
+      "skewness_sqi": 0.079,
+      "entropy_sqi": 10.301
+    }
+  },
+  "hrv": {
+    "mean_rr_ms": 812.96,
+    "sdnn_ms": 84.03,
+    "rmssd_ms": 88.24,
+    "pnn50_pct": 11.14,
+    "mean_hr_bpm": 75.0,
+    "heart_rate_bpm": 75.0,
+    "lf_power": 474.80560201059734,
+    "hf_power": 450.2731326996123,
+    "lf_hf_ratio": 1.0544835290613515,
+    "vlf_power": 949.9838016442257,
+    "n_intervals": 368,
+    "analysis_duration_sec": 299.2
+  },
+  "spo2_pct": null,
+  "heart_rate_bpm": 75.0,
+  "flags": [],
+  "confidence": "high",
+  "notes": "Noisy PPG test signal."
+}

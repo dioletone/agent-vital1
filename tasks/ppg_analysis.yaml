@@ -1,0 +1,106 @@
+# Task plan: PPG signal analysis
+# This file is injected into the agent's system prompt as context.
+# The LLM reads this to understand what workflow to follow and what tools exist.
+# It does NOT execute steps blindly — it reasons about which steps apply
+# based on the user's prompt and the data available.
+
+name: ppg_analysis
+description: >
+  Analyze a PPG (photoplethysmography) signal from a wearable device.
+  Validate signal quality, extract hemodynamic features, and produce a
+  structured report. Flag any clinical concerns based on configured thresholds.
+
+# Inputs the agent should expect or ask for
+inputs:
+  - name: signal_path
+    type: str
+    description: Path to the PPG signal file (CSV or Parquet)
+    required: true
+  - name: fs
+    type: int
+    description: Sampling frequency in Hz
+    required: false
+    default: 100
+  - name: patient_id
+    type: str
+    required: false
+
+# Ordered steps — agent follows this logic, adapts if a step fails or is irrelevant
+steps:
+  - id: load_signal
+    description: >
+      Load the raw PPG signal from file using load_signal_file().
+      Store results as: signal, metadata = load_signal_file(signal_path=<path>, fs=<fs>)
+      After this step, use the 'signal' variable for all subsequent steps.
+      Do NOT call load_signal_file again after this step.
+    tool: load_signal_file
+    on_fail: abort  # can't continue without data
+
+  - id: check_sqi
+    description: >
+      Compute signal quality index (SQI) using vital-sqi.
+      If SQI < threshold (see config), flag as poor quality and note in report.
+      Do NOT abort — still attempt analysis but mark confidence as low.
+    tool: compute_sqi
+    on_fail: flag_and_continue
+
+  - id: preprocess
+    description: >
+      Apply bandpass filter (0.5–8 Hz for PPG), remove baseline wander,
+      detect peaks. Use vitalDSP pipeline.
+    tool: preprocess_ppg
+    depends_on: [load_signal]
+
+  - id: extract_hrv
+    description: >
+      Extract time-domain HRV features: mean RR, SDNN, RMSSD, pNN50.
+      Extract frequency-domain: LF, HF, LF/HF ratio.
+      Use vitalDSP HRV module.
+    tool: extract_hrv_features
+    depends_on: [preprocess]
+
+  - id: estimate_spo2
+    description: >
+      Estimate SpO2 if both red and IR channels are available.
+      Skip this step if only one channel present.
+    tool: estimate_spo2
+    depends_on: [preprocess]
+    condition: "signal has red and IR channels"
+
+  - id: check_thresholds
+    description: >
+      Compare extracted features against clinical thresholds from config.
+      Flag: low HR, high HR, low SpO2, very low SQI.
+    tool: check_clinical_thresholds
+    depends_on: [extract_hrv, estimate_spo2]
+
+  - id: generate_report
+    description: >
+      Compile all results into a structured JSON report.
+      Include: patient_id, timestamp, SQI score, HRV features, SpO2,
+      threshold flags, confidence level, and recommended next steps.
+    tool: build_report
+    depends_on: [check_thresholds]
+
+# Output schema — agent must produce a report matching this structure
+output_schema:
+  patient_id: str | null
+  timestamp: str            # ISO 8601
+  signal_path: str
+  fs: int
+  sqi:
+    score: float            # 0–1
+    quality: str            # "good" | "acceptable" | "poor"
+  hrv:
+    mean_rr_ms: float
+    sdnn_ms: float
+    rmssd_ms: float
+    pnn50_pct: float
+    lf_power: float | null
+    hf_power: float | null
+    lf_hf_ratio: float | null
+  spo2_pct: float | null
+  heart_rate_bpm: float
+  flags: list[str]          # e.g. ["low_sqi", "bradycardia"]
+  confidence: str           # "high" | "medium" | "low"
+  notes: str

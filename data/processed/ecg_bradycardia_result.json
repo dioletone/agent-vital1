@@ -1,0 +1,327 @@
+{
+  "patient_id": "test_ecg_brady_01",
+  "timestamp": "2026-04-22T17:43:39.327196",
+  "signal_path": "/Users/rmit/Desktop/oucru-vital-agent/vital-agent/data/raw/ecg_bradycardia.csv",
+  "fs": 500,
+  "sqi": {
+    "sqi_score": 0.623,
+    "score": 0.623,
+    "quality_label": "acceptable",
+    "quality": "acceptable",
+    "sub_scores": {
+      "kurtosis_sqi": 5.737,
+      "skewness_sqi": 1.102,
+      "ectopic_sqi": 0.004,
+      "correlogram_sqi": 0.67
+    },
+    "recommendation": "Signal is usable but interpret results with caution. Consider collecting a longer recording."
+  },
+  "hrv": {
+    "mean_rr_ms": 625.04,
+    "sdnn_ms": 116.0,
+    "rmssd_ms": 231.96,
+    "pnn50_pct": 99.79,
+    "mean_hr_bpm": 99.4,
+    "heart_rate_bpm": 99.4,
+    "lf_power": 0.003919615561542272,
+    "hf_power": 0.11970999005614692,
+    "lf_hf_ratio": 0.03274259366076195,
+    "vlf_power": 0.00036690834972632515,
+    "n_intervals": 478,
+    "analysis_duration_sec": 298.8
+  },
+  "spo2_pct": null,
+  "heart_rate_bpm": 99.4,
+  "flags": [],
+  "confidence": "high",
+  "notes": "",
+  "sqi_windows": {
+    "windows": [
+      {
+        "start_sec": 0.0,
+        "end_sec": 30.0,
+        "sqi_score": 0.624,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 10.0,
+        "end_sec": 40.0,
+        "sqi_score": 0.617,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 20.0,
+        "end_sec": 50.0,
+        "sqi_score": 0.626,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 30.0,
+        "end_sec": 60.0,
+        "sqi_score": 0.62,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 40.0,
+        "end_sec": 70.0,
+        "sqi_score": 0.627,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 50.0,
+        "end_sec": 80.0,
+        "sqi_score": 0.618,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 60.0,
+        "end_sec": 90.0,
+        "sqi_score": 0.626,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 70.0,
+        "end_sec": 100.0,
+        "sqi_score": 0.617,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 80.0,
+        "end_sec": 110.0,
+        "sqi_score": 0.626,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 90.0,
+        "end_sec": 120.0,
+        "sqi_score": 0.617,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 100.0,
+        "end_sec": 130.0,
+        "sqi_score": 0.624,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 110.0,
+        "end_sec": 140.0,
+        "sqi_score": 0.614,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 120.0,
+        "end_sec": 150.0,
+        "sqi_score": 0.624,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 130.0,
+        "end_sec": 160.0,
+        "sqi_score": 0.618,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 140.0,
+        "end_sec": 170.0,
+        "sqi_score": 0.628,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 150.0,
+        "end_sec": 180.0,
+        "sqi_score": 0.62,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 160.0,
+        "end_sec": 190.0,
+        "sqi_score": 0.628,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 170.0,
+        "end_sec": 200.0,
+        "sqi_score": 0.62,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 180.0,
+        "end_sec": 210.0,
+        "sqi_score": 0.628,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 190.0,
+        "end_sec": 220.0,
+        "sqi_score": 0.621,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 200.0,
+        "end_sec": 230.0,
+        "sqi_score": 0.631,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 210.0,
+        "end_sec": 240.0,
+        "sqi_score": 0.625,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 220.0,
+        "end_sec": 250.0,
+        "sqi_score": 0.631,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 230.0,
+        "end_sec": 260.0,
+        "sqi_score": 0.62,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 240.0,
+        "end_sec": 270.0,
+        "sqi_score": 0.624,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 250.0,
+        "end_sec": 280.0,
+        "sqi_score": 0.615,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 260.0,
+        "end_sec": 290.0,
+        "sqi_score": 0.624,
+        "quality_label": "acceptable"
+      },
+      {
+        "start_sec": 270.0,
+        "end_sec": 300.0,
+        "sqi_score": 0.618,
+        "quality_label": "acceptable"
+      }
+    ],
+    "good_windows": [
+      [
+        0.0,
+        30.0
+      ],
+      [
+        10.0,
+        40.0
+      ],
+      [
+        20.0,
+        50.0
+      ],
+      [
+        30.0,
+        60.0
+      ],
+      [
+        40.0,
+        70.0
+      ],
+      [
+        50.0,
+        80.0
+      ],
+      [
+        60.0,
+        90.0
+      ],
+      [
+        70.0,
+        100.0
+      ],
+      [
+        80.0,
+        110.0
+      ],
+      [
+        90.0,
+        120.0
+      ],
+      [
+        100.0,
+        130.0
+      ],
+      [
+        110.0,
+        140.0
+      ],
+      [
+        120.0,
+        150.0
+      ],
+      [
+        130.0,
+        160.0
+      ],
+      [
+        140.0,
+        170.0
+      ],
+      [
+        150.0,
+        180.0
+      ],
+      [
+        160.0,
+        190.0
+      ],
+      [
+        170.0,
+        200.0
+      ],
+      [
+        180.0,
+        210.0
+      ],
+      [
+        190.0,
+        220.0
+      ],
+      [
+        200.0,
+        230.0
+      ],
+      [
+        210.0,
+        240.0
+      ],
+      [
+        220.0,
+        250.0
+      ],
+      [
+        230.0,
+        260.0
+      ],
+      [
+        240.0,
+        270.0
+      ],
+      [
+        250.0,
+        280.0
+      ],
+      [
+        260.0,
+        290.0
+      ],
+      [
+        270.0,
+        300.0
+      ]
+    ],
+    "mean_sqi": 0.623,
+    "pct_good_windows": 100.0,
+    "total_windows": 28
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "patient_id": "test_ppg_01",
+  "timestamp": "2026-04-22T16:39:38.765772",
+  "signal_path": "/Users/rmit/Desktop/oucru-vital-agent/vital-agent/data/raw/ppg_clean.csv",
+  "fs": 100,
+  "n_samples": 29910,
+  "duration_sec": 299.1,
+  "sqi": {
+    "score": 0.98,
+    "quality": "good",
+    "sub_scores": {
+      "kurtosis_sqi": -1.17,
+      "skewness_sqi": 0.001,
+      "entropy_sqi": 10.139
+    },
+    "recommendation": "Signal is suitable for clinical analysis."
+  },
+  "hrv": {
+    "mean_rr_ms": 857.13,
+    "sdnn_ms": 6.04,
+    "rmssd_ms": 10.59,
+    "pnn50_pct": 0.0,
+    "mean_hr_bpm": 70.0,
+    "heart_rate_bpm": 70.0,
+    "lf_power": 0.03150431909156957,
+    "hf_power": 0.2501501789846924,
+    "lf_hf_ratio": 0.1259416212270527,
+    "vlf_power": 0.00024208937744118553,
+    "n_intervals": 349,
+    "analysis_duration_sec": 299.1
+  },
+  "spo2_pct": null,
+  "heart_rate_bpm": 70.0,
+  "flags": [],
+  "severity": "none",
+  "confidence": "high",
+  "notes": "Analysis completed with high confidence due to SQI >= 0.5",
+  "extracted_by": "vital-agent Phase 1 (smolagents + Qwen3-8B)",
+  "tools_called": ["load_signal_file", "compute_sqi", "preprocess_ppg", "extract_hrv_features", "check_clinical_thresholds", "build_report"]
+}

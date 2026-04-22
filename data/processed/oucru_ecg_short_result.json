@@ -1,0 +1,78 @@
+{
+  "patient_id": null,
+  "timestamp": "2026-04-22T18:06:19.518721",
+  "signal_path": "/Users/rmit/Desktop/oucru-vital-agent/vital-agent/data/sample_oucru/ECG_short.csv",
+  "fs": 128,
+  "sqi": {
+    "sqi_score": 0.267,
+    "score": 0.267,
+    "quality_label": "poor",
+    "quality": "poor",
+    "sub_scores": {
+      "kurtosis_sqi": 27.442,
+      "skewness_sqi": 4.668,
+      "ectopic_sqi": 0.045,
+      "correlogram_sqi": 0.456
+    },
+    "recommendation": "Signal quality is too low for reliable analysis. Check sensor placement and reduce motion artifacts."
+  },
+  "hrv": {
+    "mean_rr_ms": 805.54,
+    "sdnn_ms": 6.66,
+    "rmssd_ms": 4.49,
+    "pnn50_pct": 0.0,
+    "mean_hr_bpm": 74.5,
+    "heart_rate_bpm": 74.5,
+    "lf_power": 18.21359388074133,
+    "hf_power": 3.9807766768970225,
+    "lf_hf_ratio": 4.575387005869079,
+    "vlf_power": 0.0,
+    "n_intervals": 92,
+    "analysis_duration_sec": 74.1
+  },
+  "spo2_pct": null,
+  "heart_rate_bpm": 74.5,
+  "flags": [
+    "poor_signal_quality (SQI=0.27)"
+  ],
+  "confidence": "low",
+  "notes": "",
+  "sqi_windows": {
+    "windows": [
+      {
+        "start_sec": 0.0,
+        "end_sec": 30.0,
+        "sqi_score": 0.276,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 10.0,
+        "end_sec": 40.0,
+        "sqi_score": 0.273,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 20.0,
+        "end_sec": 50.0,
+        "sqi_score": 0.265,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 30.0,
+        "end_sec": 60.0,
+        "sqi_score": 0.262,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 40.0,
+        "end_sec": 70.0,
+        "sqi_score": 0.258,
+        "quality_label": "poor"
+      }
+    ],
+    "good_windows": [],
+    "mean_sqi": 0.267,
+    "pct_good_windows": 0.0,
+    "total_windows": 5
+  }
+}

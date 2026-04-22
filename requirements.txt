@@ -1,0 +1,30 @@
+# vital-agent dependencies
+# Install order: pip install -r requirements.txt
+# Then install local libs: pip install -e /path/to/vitalDSP && pip install -e /path/to/vital-sqi
+
+# LLM / agent framework
+smolagents>=1.0.0          # agent loop + CodeAgent + OllamaModel
+ollama>=0.3.0              # Python client for Ollama API
+
+# Core signal libraries — install from local repos (not on PyPI)
+# pip install -e /path/to/vitalDSP
+# pip install -e /path/to/vital-sqi
+
+# Signal processing (Phase 1 — required)
+numpy>=1.24.0
+scipy>=1.11.0
+pandas>=2.0.0
+
+# Config / utils
+pyyaml>=6.0
+requests>=2.31.0
+pyarrow>=14.0.0            # .parquet file support
+
+# Dev / testing
+pytest>=7.4.0
+
+# ── Phase 2 extras (install when implementing analysis_tools.py) ──────────
+# neurokit2>=0.2.7         # ECG processing, respiratory rate, arrhythmia flags
+
+# ── Phase 3 extras (install when implementing data_tools.py) ─────────────
+# pyedflib>=0.1.30         # EDF/EDF+ file loading (hospital monitors)

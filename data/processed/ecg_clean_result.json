@@ -1,0 +1,216 @@
+{
+  "patient_id": "test_ecg_01",
+  "timestamp": "2026-04-22T17:29:10.095207",
+  "signal_path": "/Users/rmit/Desktop/oucru-vital-agent/vital-agent/data/raw/ecg_clean.csv",
+  "fs": 500,
+  "sqi": {
+    "sqi_score": 0.25,
+    "score": 0.25,
+    "quality_label": "poor",
+    "quality": "poor",
+    "sub_scores": {
+      "kurtosis_sqi": 43.593,
+      "skewness_sqi": 5.11,
+      "ectopic_sqi": 0.006,
+      "correlogram_sqi": 0.182
+    },
+    "recommendation": "Signal quality is too low for reliable analysis. Check sensor placement and reduce motion artifacts."
+  },
+  "hrv": {
+    "mean_rr_ms": 854.55,
+    "sdnn_ms": 20.93,
+    "rmssd_ms": 23.1,
+    "pnn50_pct": 0.57,
+    "mean_hr_bpm": 70.3,
+    "heart_rate_bpm": 70.3,
+    "lf_power": 0.0009007081658758352,
+    "hf_power": 0.01880716337823101,
+    "lf_hf_ratio": 0.04789176058939278,
+    "vlf_power": 0.3511781692020416,
+    "n_intervals": 351,
+    "analysis_duration_sec": 299.9
+  },
+  "spo2_pct": null,
+  "heart_rate_bpm": 70.3,
+  "flags": [
+    "poor_signal_quality (SQI=0.25)"
+  ],
+  "confidence": "low",
+  "notes": "",
+  "sqi_windows": {
+    "windows": [
+      {
+        "start_sec": 0.0,
+        "end_sec": 30.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 10.0,
+        "end_sec": 40.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 20.0,
+        "end_sec": 50.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 30.0,
+        "end_sec": 60.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 40.0,
+        "end_sec": 70.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 50.0,
+        "end_sec": 80.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 60.0,
+        "end_sec": 90.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 70.0,
+        "end_sec": 100.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 80.0,
+        "end_sec": 110.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 90.0,
+        "end_sec": 120.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 100.0,
+        "end_sec": 130.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 110.0,
+        "end_sec": 140.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 120.0,
+        "end_sec": 150.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 130.0,
+        "end_sec": 160.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 140.0,
+        "end_sec": 170.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 150.0,
+        "end_sec": 180.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 160.0,
+        "end_sec": 190.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 170.0,
+        "end_sec": 200.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 180.0,
+        "end_sec": 210.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 190.0,
+        "end_sec": 220.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 200.0,
+        "end_sec": 230.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 210.0,
+        "end_sec": 240.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 220.0,
+        "end_sec": 250.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 230.0,
+        "end_sec": 260.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 240.0,
+        "end_sec": 270.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 250.0,
+        "end_sec": 280.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 260.0,
+        "end_sec": 290.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      },
+      {
+        "start_sec": 270.0,
+        "end_sec": 300.0,
+        "sqi_score": 0.25,
+        "quality_label": "poor"
+      }
+    ],
+    "good_windows": [],
+    "mean_sqi": 0.25,
+    "pct_good_windows": 0.0,
+    "total_windows": 28
+  }
+}
